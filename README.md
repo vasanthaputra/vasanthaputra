@@ -1,46 +1,53 @@
-# Shiva Domala — AI-Native Product Portfolio
+# Shiva Domala: GRC and AI governance
 
-I spent 19 years in information security & GRC (most recently VP at Wells Fargo; CISSP, CISM, ISO 27001 LI). Since April 2026 I have been building and operating production software by directing AI coding agents — Claude Code for building, with Gemini and Grok as independent adversarial auditors of the same code. I own the product decisions, architecture trade-offs, verification, and security — the agents write the code, and I hold them to evidence.
+I have 19 years in information security and GRC. I was most recently a VP at Wells Fargo, leading the enterprise GRC platform and a 30+ person team. Before that I worked at Infosys, Deloitte and Wipro, including on the Operational Control Framework for Bank of America under OCC mandates. Certifications: CISSP, CISM (exam passed), ISO 27001 Lead Implementer.
 
-The product repos below are **private** (commercial / user-data-bearing code). This page is the tour; I'm happy to walk through any codebase, its test suite, or its security-audit history on a call.
+Since April 2026 I've built GRC tools with AI coding agents. I design the controls, rules and pass criteria and check the results. The agents write the code. Every rule cites a published source, and AI accuracy is measured, not claimed.
 
 📧 sdomalas@gmail.com · [linkedin.com/in/shivadomala](https://linkedin.com/in/shivadomala)
 
 ---
 
-## 🟢 Pnlytics — [pnlytics.io](https://pnlytics.io) *(live in production)*
+## GRC work
 
-Forward-testing analytics SaaS for futures traders. Ingests TradingView / TradersPost webhook fills in real time and turns them into strategy-level performance analytics.
+### 🛡️ [tprm-assurance](https://github.com/vasanthaputra/tprm-assurance): third-party risk and SOC 2 reliance *(public)*
 
-![Pnlytics landing page](assets/pnlytics-landing.png)
+This tool answers the two questions a vendor risk team faces: is our vendor inventory complete, and can we rely on this vendor's SOC 2 report? **Live showcase:** [domaskai.com/projects/tprm](https://domaskai.com/projects/tprm)
 
-- **What it does:** walk-forward optimization, Monte Carlo resampling, strategy drift alerts, MAE/MFE trade diagnostics, and slippage reconciliation against actual broker fills — built to solve a real gap: most traders have no honest way to verify that a strategy's live execution matches what its backtest promised.
-- **Stack:** FastAPI + Supabase (Postgres), server-rendered UI.
-- **Security & operations (the part relevant to AI security):** multi-tenant isolation with a read-only shared demo user, webhook authentication, fencing-token distributed locks (lease + generation counter) after a real lock-storm incident, 340+ automated tests, and recurring adversarial security audits with tracked remediation — every audit finding is triaged, fixed, and regression-tested, and I keep the postmortems as engineering records. Two are published here, sanitized:
-  - [Database egress storm — a distributed lock without fencing tokens](https://github.com/vasanthaputra/ai-portfolio/blob/main/postmortems/2026-07-database-egress-storm.md)
-  - [Supervisor health-check killing live workers](https://github.com/vasanthaputra/ai-portfolio/blob/main/postmortems/2026-07-worker-healthcheck-kills.md)
+- **Vendor register:** checks the inventory against accounts payable, reassessment timing by tier, data processing agreements, and SOC 2 report type, age and bridge letters. Rules cite the 2023 interagency TPRM guidance and GDPR Article 28.
+- **Risk acceptance (exceptions):** checks approver authority, a named owner, an expiry date, maximum duration by risk rating, and ageing.
+- **SOC 2 reliance review:** reads the period, opinion, scope, carved-out subservice providers, customer controls (CUECs) and test exceptions, each with its page number. Rules propose findings, and **a person approves or rejects each one**. Every decision is logged and tied to the exact report version.
+- **Measured accuracy:** on two real SOC 2 reports, Claude matched 25–26 of 27 hand-checked facts with **0 factual errors**. It found the same 13 findings as the answer key, at $0.18–$0.36 per report. The reports are kept private and only anonymized results are published.
+- **Disagreement queue:** when two readings of a report differ, a person resolves each difference before anything is approved, and the merge is blocked until they do.
 
-## <img src="assets/smarana-icon.png" width="28" alt="Smarana app icon"> Smaraṇa — Sanskrit chant-learning app *(iOS + Android)*
+### 🗺️ FedRAMP 20x Control Map: a common control framework in miniature *(private; walkthrough on request)*
 
-Speech-recognition app that listens while you recite Vedic slokas and follows along in real time, highlighting where you are and where you slipped.
+- 10 common controls. Each states its intent, the evidence it needs and a pass/fail rule, and is mapped to NIST SP 800-53, ISO 27001 Annex A and SOC 2.
+- All 46 FedRAMP 20x Key Security Indicators are read from fedramp.gov and linked to the controls. The gaps are listed rather than hidden: 12 match directly, 16 share an underlying control, and 18 aren't yet covered.
+- **Continuous control monitoring:** read-only checks test the pass rules against my own GitHub repositories, such as branch protection, secret scanning, dependency alerts and code review.
 
-- **Hard problems:** Sanskrit phonology (sandhi, visarga, vowel length) breaks stock speech models; I built a lexicon/threshold system plus a QA audit harness that checks every sloka pack for recognition-failure patterns (false-match runaway, stalls on unrecognized words) before it ships.
-- **Privacy:** recognition is fully on-device — no audio leaves the phone.
-- **Stack:** SwiftUI (iOS, feature-complete) and a Kotlin/Jetpack Compose Android port.
+### At a glance
 
-## <img src="assets/wordglow-icon.png" width="28" alt="WordGlow app icon"> WordGlow — speech practice for neurodivergent kids *(iOS/iPadOS)*
-
-On-device speech-practice app built for my own family: glowing word cards, tap-to-speak, and a research-cited curriculum (5 learning paths, 141 slides) with behavior-specific praise.
-
-- **Voice stack:** parent-recorded audio, Apple Personal Voice, and premium on-device TTS — so the app can speak in a parent's voice.
-- **Privacy by design:** everything runs on-device using Apple's Speech framework; no accounts, no telemetry, no cloud.
+| Area | Experience |
+|---|---|
+| Control frameworks | Bank of America OCC framework; common controls mapped across SOC 2, ISO 27001, NIST 800-53 and FedRAMP 20x |
+| Policy and exceptions | Avon vendor and policy exception programs; risk-acceptance rules tied to NIST 800-53 |
+| Third-party risk | 40+ onsite vendor assessments for Citibank; SOC 2 reliance tooling |
+| Audit and regulators | OCC, Federal Reserve and internal audit evidence at Wells Fargo |
+| AI governance | Wells Fargo GenAI tool intake and risk review, aligned with NIST AI RMF and ISO/IEC 42001 |
+| GRC platforms | RSA Archer (expert), ServiceNow GRC/IRM, IBM OpenPages |
 
 ---
 
-## Related public work
+## Other products I build with AI
 
-- [renko-strategy-optimizer](https://github.com/vasanthaputra/renko-strategy-optimizer) — quantitative strategy backtester & optimizer for Renko charts on NQ/MNQ futures: Bayesian optimization, regime detection, TradingView CDP bridge.
+The product repositories are private because they hold commercial or user data. I'm happy to walk through any of them on a call.
 
-## Why this matters for AI security
+- **[Pnlytics](https://pnlytics.io)** *(live)*: performance analytics SaaS for futures traders. It runs on FastAPI and Postgres, keeps each customer's data separate, has 340+ automated tests and gets recurring security audits with tracked fixes. Two sanitized postmortems are public: [database egress storm](https://github.com/vasanthaputra/ai-portfolio/blob/main/postmortems/2026-07-database-egress-storm.md) and [health check killing live workers](https://github.com/vasanthaputra/ai-portfolio/blob/main/postmortems/2026-07-worker-healthcheck-kills.md).
+- <img src="assets/smarana-icon.png" width="18" alt="Smarana app icon"> **Smaraṇa** *(iOS and Android)*: a Sanskrit chant-learning app with speech recognition that runs on the device, so no audio leaves the phone.
+- <img src="assets/wordglow-icon.png" width="18" alt="WordGlow app icon"> **WordGlow** *(iOS/iPadOS)*: speech practice for neurodivergent children. It runs entirely on the device, with no accounts and no telemetry.
+- [renko-strategy-optimizer](https://github.com/vasanthaputra/renko-strategy-optimizer) *(public)*: a backtester and optimizer for trading strategies.
 
-Building these taught me AI risk from the builder's side: prompt-injection surface in agent workflows, secrets hygiene when an agent has shell access, verifying AI-written code you didn't type, and running security audits against your own production stack. Combined with two decades of enterprise GRC — including helping stand up GenAI use-case intake and risk review at a systemically important US bank — my lane is making AI security governance technically honest.
+## How I work with AI
+
+Building these taught me AI risk from the builder's side: prompt injection in agent workflows, keeping secrets safe when an agent can run commands, and checking code I didn't type. I apply the same discipline to GRC. AI proposes, a person decides, every decision is logged, and accuracy is measured before anyone relies on it.
